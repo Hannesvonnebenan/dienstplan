@@ -237,7 +237,8 @@
     }
 
     function fertig() {
-      if (alt) setze(alt.typ, alt.zeit);
+      if (auswahl.value && auswahl.value !== (alt && alt.zeit)) setze('zeit', auswahl.value);
+      else if (alt) setze(alt.typ, alt.zeit);
       else if (optional || notiz.value.trim() || tage.size > 1) melde('Bitte noch D, Frei oder eine Uhrzeit antippen.');
       else schliesse();
     }
@@ -246,12 +247,17 @@
       class: `${name || 'leer'}${(alt ? alt.typ : '') === name ? ' gewaehlt' : ''}`, onclick: () => setze(name),
     }, text);
     const zeiten = daten.einstellungen.zeiten;
-    const start = (alt && alt.zeit) || zeiten[0] || '12:00';
-    const auswahl = h('select', { 'aria-label': 'Andere Uhrzeit' });
-    for (let m = 0; m < 1440; m += 15) {
+    const auswahl = h('select', {
+      'aria-label': 'Uhrzeit auswählen',
+      onchange: () => { auswahl.className = auswahl.value ? 'zeitgewaehlt' : ''; },
+    }, h('option', { value: '' }, 'Uhrzeit auswählen …'));
+    // Die Liste beginnt um 6 Uhr und endet mit 5:45 Uhr
+    for (let i = 0; i < 96; i++) {
+      const m = (360 + i * 15) % 1440;
       const z = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-      auswahl.append(h('option', { value: z, selected: z === start }, z));
+      auswahl.append(h('option', { value: z }, z));
     }
+    if (alt && alt.zeit) { auswahl.value = alt.zeit; auswahl.className = 'zeitgewaehlt'; }
 
     oeffne(`${person.name} · ${K.WOCHENTAGE[tagNr]} ${K.kurz(woche.tage[tagNr])}`, [
       h('h3', {}, 'Gilt für diese Tage'), tageswahl(tage),
@@ -263,7 +269,8 @@
       zeiten.length > 0 && h('div', { class: 'reihe', style: 'margin-bottom:8px' }, zeiten.map((z) => h('button', {
         class: `zeitknopf${alt && alt.zeit === z ? ' gewaehlt' : ''}`, onclick: () => setze('zeit', z),
       }, z))),
-      h('div', { class: 'reihe' }, auswahl, h('button', { class: 'zeitknopf', onclick: () => setze('zeit', auswahl.value) }, 'Übernehmen')),
+      auswahl,
+      h('p', {}, 'Uhrzeit auswählen, dann oben auf „Fertig“ tippen.'),
     ], fertig);
   }
 

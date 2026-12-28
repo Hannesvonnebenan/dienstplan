@@ -1,5 +1,5 @@
 // Macht die App offline nutzbar. Bei jeder neuen Version VERSION erhöhen.
-const VERSION = 'dienstplan-1';
+const VERSION = 'dienstplan-2';
 const DATEIEN = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'kalender.js', 'modell.js', 'speicher.js', 'export.js', 'app.js',

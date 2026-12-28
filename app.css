@@ -99,7 +99,7 @@ thead th.namen { z-index: 4; }
 .zeitknopf { background: #FFE3C7; color: #A33F00; font-weight: 800; min-width: 70px; }
 .gewaehlt { box-shadow: 0 0 0 3px var(--tinte); }
 input[type=text], input[type=number], select { width: 100%; min-height: 44px; border: 1px solid #AEB6C2; border-radius: 10px; padding: 8px 10px; background: #fff; font-size: 16px; }
-.reihe select { width: auto; flex: 1; }
+select.zeitgewaehlt { background: #FFE3C7; color: #A33F00; font-weight: 800; border-color: #A33F00; }
 .schalter { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 12px; }
 .schalter input { width: 26px; height: 26px; margin: 0; accent-color: var(--blau); flex: none; }
 .zeile { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--linie); }
