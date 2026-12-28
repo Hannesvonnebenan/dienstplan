@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light;
+  --tinte: #14181F; --grau: #59606B; --linie: #D5DAE1; --flaeche: #F3F5F8;
+  --blau: #0B4A9E; --rot: #B3001B; --lila: #5B2AA8;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  font: 16px/1.35 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--tinte); background: #fff; -webkit-text-size-adjust: 100%;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+}
+button, input, select { font: inherit; color: inherit; }
+button {
+  border: 0; border-radius: 10px; background: var(--flaeche); min-height: 44px;
+  padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+}
+button:active { filter: brightness(.92); }
+button:disabled { opacity: .4; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #6AA5F0; outline-offset: 1px; }
+.haupt { background: var(--blau); color: #fff; font-weight: 700; }
+.gefahr { color: var(--rot); }
+
+/* Kopf */
+#kopf { display: flex; align-items: center; gap: 4px; padding: calc(env(safe-area-inset-top) + 6px) 6px 6px; }
+.pfeil { width: 48px; font-size: 32px; line-height: 1; padding: 0 0 4px; background: none; color: var(--blau); }
+#woche { flex: 1; background: none; padding: 2px; text-align: center; }
+#woche b { display: block; font-size: 20px; white-space: nowrap; }
+#woche span { font-size: 13px; color: var(--grau); }
+
+/* Status */
+.status { display: inline-block; padding: 1px 8px; border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+#woche .status, .status { color: #4A515C; background: #E9ECF0; }
+#woche .status.arbeit, .status.arbeit { background: #FFE9CF; color: #8A3600; }
+#woche .status.geteilt, .status.geteilt { background: #D8F1DD; color: #17652D; }
+#woche .status.geaendert, .status.geaendert { background: #FBDDE1; color: #9B0018; }
+
+/* Raster */
+#raster { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border-top: 1px solid var(--linie); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 370px; table-layout: fixed; }
+th, td { padding: 0; border-bottom: 1px solid var(--linie); background: #fff; height: 1px; }
+.namen { position: sticky; left: 0; z-index: 2; width: 66px; text-align: left; border-right: 1px solid var(--linie); }
+th.namen { padding: 4px 2px 4px 6px; font-size: 14px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; }
+.namen small { display: block; font-size: 11px; font-weight: 500; color: var(--grau); }
+thead th { position: sticky; top: 0; z-index: 3; }
+thead th.namen { z-index: 4; }
+.getoent { background: #E8EDF5; }
+.tag { width: 100%; min-height: 50px; padding: 4px 0; background: none; border-radius: 0; line-height: 1.15; }
+.tag b { display: block; font-size: 16px; }
+.tag span { font-size: 11px; }
+.tag em { display: block; font-size: 9px; font-style: normal; font-weight: 700; color: #9B1230; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 1px; }
+.tag.heute b { background: var(--blau); color: #fff; border-radius: 8px; margin: 0 7px; }
+.besonders { display: block; width: 100%; min-height: 34px; padding: 2px 1px; border-radius: 0; background: none; font-size: 14px; line-height: 1.15; color: #7A818C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.besonders.titel { background: var(--lila); color: #fff; font-weight: 700; }
+.besonders.unter { background: #EAE0FA; color: #45208A; font-size: 8.5px; letter-spacing: -.2px; font-weight: 600; padding: 2px 0; }
+.zelle {
+  display: block; position: relative; width: calc(100% - 4px); height: calc(100% - 4px); min-height: 46px; margin: 2px;
+  padding: 0; border-radius: 8px; background: none; color: #7A818C; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.zelle.dienst { background: #D6E6FC; color: #0B4A9E; font-size: 17px; font-weight: 800; }
+.zelle.zeit { background: #FFE3C7; color: #A33F00; font-weight: 800; letter-spacing: -.3px; }
+.zelle.frei { background: #EEF0F2; color: #5A616C; }
+.zelle.urlaub { background: #D8F1DD; color: #17652D; font-size: 12px; }
+.zelle.krank { background: #FBDDE1; color: #9B0018; font-size: 12px; }
+.zelle.optional { border: 1.5px dashed currentColor; }
+.zelle.notiz::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--lila); }
+.zahl { text-align: center; font-size: 11px; line-height: 1.2; padding: 6px 0; color: var(--grau); }
+.zahl b { display: block; font-size: 17px; color: var(--tinte); }
+.zahl.wenig { background: #FBDDE1; color: #9B0018; }
+.zahl.wenig b { color: #9B0018; }
+.leerhinweis { padding: 40px 24px; text-align: center; color: var(--grau); }
+
+/* Untere Leiste */
+#leiste { display: flex; gap: 5px; padding: 6px 6px calc(env(safe-area-inset-bottom) + 6px); border-top: 1px solid var(--linie); }
+#leiste button { flex: 1 1 auto; padding: 8px 4px; font-size: 13px; font-weight: 600; }
+
+/* Blatt von unten */
+#blatt { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; background: rgba(15, 20, 30, .45); display: flex; align-items: flex-end; justify-content: center; }
+.karte { background: #fff; width: 100%; max-width: 620px; max-height: 92%; border-radius: 18px 18px 0 0; display: flex; flex-direction: column; }
+.karte > header { display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px 16px; }
+.karte h2 { flex: 1; font-size: 19px; margin: 0; }
+.inhalt { overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 16px calc(env(safe-area-inset-bottom) + 16px); }
+.inhalt h3 { font-size: 14px; color: var(--grau); margin: 16px 0 6px; font-weight: 600; }
+.inhalt p { margin: 8px 0; font-size: 14px; color: var(--grau); }
+.reihe { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.tage { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.tage button { padding: 0; }
+.an { background: var(--blau); color: #fff; font-weight: 700; }
+.typen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
+.typen button { min-height: 58px; padding: 0; font-weight: 700; font-size: 15px; }
+.typen .dienst { background: #D6E6FC; color: #0B4A9E; }
+.typen .frei { background: #E6E9EC; color: #4A515C; }
+.typen .urlaub { background: #D8F1DD; color: #17652D; }
+.typen .krank { background: #FBDDE1; color: #9B0018; }
+.typen .leer { background: #fff; border: 1.5px solid var(--linie); }
+.zeitknopf { background: #FFE3C7; color: #A33F00; font-weight: 800; min-width: 70px; }
+.gewaehlt { box-shadow: 0 0 0 3px var(--tinte); }
+input[type=text], input[type=number], select { width: 100%; min-height: 44px; border: 1px solid #AEB6C2; border-radius: 10px; padding: 8px 10px; background: #fff; font-size: 16px; }
+.reihe select { width: auto; flex: 1; }
+.schalter { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 12px; }
+.schalter input { width: 26px; height: 26px; margin: 0; accent-color: var(--blau); flex: none; }
+.zeile { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--linie); }
+.zeile input[type=text] { flex: 1; min-width: 0; }
+.zeile button { flex: none; padding: 8px 10px; font-size: 14px; }
+.zeile.aus input[type=text] { color: #7A818C; text-decoration: line-through; }
+.wochenzeile { display: flex; width: 100%; align-items: center; gap: 8px; background: none; border-radius: 0; border-bottom: 1px solid var(--linie); text-align: left; padding: 8px 2px; font-size: 14px; }
+.wochenzeile b { width: 54px; flex: none; font-size: 16px; }
+.wochenzeile span:nth-child(2) { flex: 1; }
+.wochenzeile.jetzt { background: #E8F0FC; }
+.voll { width: 100%; margin-top: 10px; }
+.vorschau { width: 100%; display: block; border: 1px solid var(--linie); border-radius: 6px; min-height: 120px; }
+
+#meldung { position: fixed; z-index: 20; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 76px); margin: auto; max-width: 420px; padding: 12px 16px; border-radius: 12px; background: #14181F; color: #fff; text-align: center; font-size: 15px; }
+
+@media (min-width: 700px) {
+  .namen { width: 130px; }
+  th.namen { font-size: 16px; }
+  .zelle, .zelle.urlaub, .zelle.krank { font-size: 16px; }
+  .besonders.unter { font-size: 13px; }
+  .tag em { font-size: 11px; }
+}

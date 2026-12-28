@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dienstplan</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="format-detection" content="telephone=no,date=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dienstplan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="kopf">
+  <button id="zurueck" class="pfeil" aria-label="Vorherige Woche">‹</button>
+  <button id="woche" aria-label="Woche auswählen"></button>
+  <button id="vor" class="pfeil" aria-label="Nächste Woche">›</button>
+</header>
+<main id="raster"></main>
+<nav id="leiste">
+  <button id="heute">Heute</button>
+  <button id="undo">Rückgängig</button>
+  <button id="kopieren">Kopieren</button>
+  <button id="mehr">Mehr</button>
+  <button id="teilen" class="haupt">Teilen</button>
+</nav>
+<div id="blatt" hidden></div>
+<div id="meldung" role="status" hidden></div>
+<script src="kalender.js"></script>
+<script src="modell.js"></script>
+<script src="speicher.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
